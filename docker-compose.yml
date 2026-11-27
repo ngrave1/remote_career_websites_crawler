@@ -1,0 +1,67 @@
+services:
+  db:
+    image: "postgres:18"
+    env_file:
+      - ".env"
+    ports: 
+      - "127.0.0.1:${POSTGRES_PORT:-5436}:5432"
+    volumes:
+      - "postgres_data:/var/lib/postgresql"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+  
+  vllm:
+    image: "${VLLM_IMAGE:-vllm/vllm-openai:v0.34.0}"
+    profiles: [inference]
+    restart: "no"
+    ports:
+      - "127.0.0.1:${VLLM_PORT:-8000}:8000"
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    shm_size: "2gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command:
+      - --model
+      - "${VLLM_MODEL:-Qwen/Qwen3-4B-AWQ}"
+      - --served-model-name
+      - home-llm
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+      - --dtype
+      - half
+      - --max-model-len
+      - "${VLLM_MAX_MODEL_LEN:-8192}"
+      - --gpu-memory-utilization
+      - "${VLLM_GPU_MEMORY_UTILIZATION:-0.75}"
+      - --max-num-seqs
+      - "${VLLM_MAX_NUM_SEQS:-2}"
+      - --enable-auto-tool-choice
+      - --tool-call-parser
+      - hermes
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).close()"
+      interval: 10s
+      timeout: 6s
+      start_period: 15m
+      retries: 12
+
+volumes:
+  huggingface_cache:
+  postgres_data:
+

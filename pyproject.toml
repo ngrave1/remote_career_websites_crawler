@@ -3,4 +3,7 @@ name = "remote-career-websites-crawler"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+]
