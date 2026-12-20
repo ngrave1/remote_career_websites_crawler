@@ -1,0 +1,30 @@
+[project]
+name = "extractionagent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.168.3",
+    "httpx>=0.28,<1",
+    "langchain-core>=1,<2",
+    "langgraph>=1.2.24",
+    "inference-gateway",
+    "openai>=2",
+    "uvicorn>=0.30,<1",
+    "playwright>=1.65.2",
+    "pydantic>=2,<3",
+    "pydantic-settings>=2,<3",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40,<2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["extraction_agent"]
+package-dir = {extraction_agent = "src"}
