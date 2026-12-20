@@ -1,0 +1,18 @@
+[project]
+name = "inference-gateway"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28,<1",
+    "langchain-openai>=1.8.5",
+    "pydantic-settings>=2,<3",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["inference_gateway"]
+package-dir = {inference_gateway = "."}

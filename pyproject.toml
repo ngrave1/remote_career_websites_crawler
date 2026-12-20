@@ -4,6 +4,18 @@ version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "langchain-openai>=1.8.5",
     "langgraph>=1.2.24",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
 ]
+
+[tool.uv.workspace]
+members = [
+    "inference_gateway",
+    "agents/ExtractionAgent",
+]
+
+[tool.uv.sources]
+inference-gateway = { workspace = true }
